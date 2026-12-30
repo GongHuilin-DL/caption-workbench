@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "task_prompt": {
+      "type": "string", "default": "<MORE_DETAILED_CAPTION>",
+      "enum": ["<CAPTION>", "<DETAILED_CAPTION>", "<MORE_DETAILED_CAPTION>"],
+      "x-ui": { "widget": "select", "group": "任务",
+                 "help": "CAPTION=短句 / DETAILED=一句详述 / MORE_DETAILED=最详尽" }
+    }
+  }
+}

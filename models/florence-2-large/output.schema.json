@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "required": ["outputs"],
+  "properties": {
+    "outputs": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text_raw"],
+            "properties": {
+              "text_raw": { "type": "string" },
+              "caption_en": { "type": ["string", "null"] },
+              "text_zh": { "type": ["string", "null"] },
+              "negative": { "type": ["string", "null"] },
+              "rating": { "type": ["string", "null"] },
+              "tags": {
+                "type": ["array", "null"],
+                "items": { "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "confidence": { "type": "number" },
+                    "category": { "type": "string" }
+                  } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "vram_peak_mb": { "type": ["number", "null"] },
+    "timings": { "type": "object" }
+  }
+}

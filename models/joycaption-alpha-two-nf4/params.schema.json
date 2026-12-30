@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "user_prompt": {
+      "type": "string",
+      "default": "Write a detailed caption for this image. Describe everything important.",
+      "x-ui": { "widget": "textarea", "group": "指令",
+                 "help": "JoyCaption 官方推荐模式：detailed caption / booru tags 等可改写此句" }
+    }
+  }
+}

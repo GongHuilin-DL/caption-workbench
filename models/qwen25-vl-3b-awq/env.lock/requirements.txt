@@ -1,0 +1,11 @@
+# 专供第二个环境 cw-awq（见 docs/env-matrix.md / scripts/create_env_2.sh）
+# torch==2.6.0 / torchvision==0.21.0 由 create_env_2.sh 以 cu124 索引安装
+transformers==4.51.3          # autoawq 0.2.9 最后验证组合；>=5 会缺 no_init_weights
+autoawq==0.2.9                # 声明 datasets>=2.20 无上界，必须靠下面两行收敛
+autoawq_kernels==0.0.9
+huggingface_hub==0.34.4       # transformers 4.51.3 要求 hub<1.0,>=0.30.0
+datasets==3.6.0               # 5.x 需要 hub>=2 的 BucketNotFoundError，与此冲突
+accelerate>=1.6.0
+qwen-vl-utils>=0.0.14
+pillow
+pyyaml

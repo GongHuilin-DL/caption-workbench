@@ -1,0 +1,44 @@
+[project]
+name = "caption-workbench-server"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pyyaml>=6.0.1",
+  "pillow>=10.3",
+  "nvidia-ml-py>=12.535",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "httpx>=0.27", "ruff>=0.5", "import-linter>=2"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+markers = ["unit: fast isolated", "integration: needs db", "e2e: full stack"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+  # 第三方内部弃用告警，与本项目代码无关
+  'ignore:The opentelemetry\._logs module is deprecated:DeprecationWarning',
+  'ignore:Using `httpx` with `starlette.testclient` is deprecated:UserWarning',
+]
+
+[tool.importlinter]
+root_package = "app"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "server-must-not-import-inference"
+type = "forbidden"
+source_modules = ["app"]
+forbidden_modules = ["torch", "transformers", "onnxruntime", "llama_cpp", "bitsandbytes"]

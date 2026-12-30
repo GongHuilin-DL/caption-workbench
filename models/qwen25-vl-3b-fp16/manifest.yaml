@@ -1,0 +1,35 @@
+id: qwen25-vl-3b-fp16
+display_name: "Qwen2.5-VL-3B Instruct (FP16 全量, offload)"
+version: "1.0.0"
+category: image_caption
+canonical_name: "Qwen/Qwen2.5-VL-3B-Instruct"
+hf_repo: "Qwen/Qwen2.5-VL-3B-Instruct"
+license: qwen-research
+tasks: [single_image]
+input_mode: [single_image, image_multi, video_frames]
+video: {supported: true, max_frames: 8, fps: 1.0, max_pixels: 401408, max_new_tokens: 512, strategies: [fixed_fps, keyframes, scene_change, scene_content, scene_transnet]}
+max_batch: 1
+backends:
+  preferred: transformers
+  fallback: []
+  params_matrix:
+    transformers: { supported_params: [user_prompt, max_new_tokens, temperature, top_p, top_k, repetition_penalty, do_sample, seed], batch: 1 }
+env:
+  conda_env_name: vision_models
+  python_version: "3.10"
+  worker_entry: "worker.py"
+  lock_files: ["env.lock/requirements.txt"]
+  adapter_version: "1.0.0"
+resources:
+  vram_estimate_mb: 6800
+  offload_supported: true
+  load_timeout_s: 600
+  infer_timeout_s: 300
+defaults:
+  params: { user_prompt: "请详细描述这张图片的内容、主体、风格与构图。" }
+  decode: { max_new_tokens: 512, temperature: 0.7, top_p: 0.9, top_k: 20, repetition_penalty: 1.05, do_sample: true }
+  system_prompt: "你是一位专业的图像描述助手，用中文输出准确、详尽、可直接用于文生图提示词的描述。"
+  keep_alive_s: 600
+security:
+  working_dir: "data/models/qwen25-vl-3b-fp16"
+  trust_required: false

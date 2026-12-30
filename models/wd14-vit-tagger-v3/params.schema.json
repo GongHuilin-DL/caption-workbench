@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "threshold_general": {
+      "type": "number", "default": 0.35,
+      "x-ui": { "widget": "slider", "min": 0.05, "max": 0.95, "step": 0.01,
+                 "group": "阈值", "help": "general 标签置信度阈值" }
+    },
+    "threshold_character": {
+      "type": "number", "default": 0.85,
+      "x-ui": { "widget": "slider", "min": 0.05, "max": 0.99, "step": 0.01,
+                 "group": "阈值", "help": "character 标签置信度阈值" }
+    },
+    "apply_sigmoid": {
+      "type": "boolean", "default": false,
+      "x-ui": { "widget": "checkbox", "group": "后处理",
+                 "help": "WD v3 ONNX 输出已是概率，默认关闭；仅非 v3 导出需开启" }
+    },
+    "exclude_tags": {
+      "type": "array", "items": { "type": "string" }, "default": [],
+      "x-ui": { "widget": "tags", "group": "后处理", "help": "黑名单标签" }
+    }
+  }
+}

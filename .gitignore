@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+data/
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+*.db
+*.db-wal
+*.db-shm
+models/*/weights/

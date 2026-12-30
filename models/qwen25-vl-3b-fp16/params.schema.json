@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "user_prompt": {
+      "type": "string", "default": "请详细描述这张图片的内容、主体、风格与构图。",
+      "x-ui": { "widget": "textarea", "group": "指令" }
+    }
+  }
+}

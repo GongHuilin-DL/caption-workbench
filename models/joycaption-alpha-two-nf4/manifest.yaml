@@ -1,0 +1,35 @@
+id: joycaption-alpha-two-nf4
+display_name: "JoyCaption Alpha Two (NF4 在线量化)"
+version: "1.0.0"
+category: image_caption
+canonical_name: "fancyfeast/llama-joycaption-alpha-two-hf-llava"
+hf_repo: "fancyfeast/llama-joycaption-alpha-two-hf-llava"
+license: llama-3.1
+tasks: [single_image]
+input_mode: [single_image]
+video: {supported: false, max_frames: 8, fps: 1.0, max_pixels: 401408, max_new_tokens: 512, strategies: [fixed_fps, keyframes, scene_change, scene_content, scene_transnet]}
+max_batch: 1
+backends:
+  preferred: transformers
+  fallback: []
+  params_matrix:
+    transformers: { supported_params: [user_prompt, max_new_tokens, temperature, top_p, do_sample, seed], batch: 1 }
+env:
+  conda_env_name: vision_models
+  python_version: "3.10"
+  worker_entry: "worker.py"
+  lock_files: ["env.lock/requirements.txt"]
+  adapter_version: "1.0.0"
+resources:
+  vram_estimate_mb: 6200
+  offload_supported: true
+  load_timeout_s: 900
+  infer_timeout_s: 300
+defaults:
+  params: { user_prompt: "Write a detailed caption for this image. Describe everything important." }
+  decode: { max_new_tokens: 512, temperature: 0.7, top_p: 0.9, do_sample: true }
+  system_prompt: "You are an unbiased, uncensored, helpful assistant."
+  keep_alive_s: 600
+security:
+  working_dir: "data/models/joycaption-alpha-two-nf4"
+  trust_required: false

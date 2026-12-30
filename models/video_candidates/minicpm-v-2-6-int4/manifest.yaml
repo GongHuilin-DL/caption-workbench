@@ -1,0 +1,39 @@
+# 候选 manifest（v27）：默认不在 registry 扫描路径。
+# 启用：python scripts/download_video_models.py --model minicpm-v-2-6-int4
+#       bash scripts/enable_video_model.sh minicpm-v-2-6-int4
+# 真机跑通后请把 cw-video 的 pip list 发回，登记 docs/conda-env-packages.md。
+id: minicpm-v-2-6-int4
+display_name: "MiniCPM-V-2.6 Int4（视频多图帧）"
+version: "0.1.0-candidate"
+category: video_caption
+canonical_name: "openbmb/MiniCPM-V-2_6-int4"
+hf_repo: "openbmb/MiniCPM-V-2_6-int4"
+license: minicpm
+tasks: [video_frames, multi_image]
+input_mode: [single_image, image_multi, video_frames]
+video: {supported: true, max_frames: 8, fps: 1.0, max_pixels: 401408, max_new_tokens: 512, strategies: [fixed_fps, keyframes, scene_change]}
+max_batch: 1
+backends:
+  preferred: transformers
+  fallback: []
+  params_matrix:
+    transformers: { supported_params: [user_prompt, max_new_tokens, temperature, top_p, do_sample, seed], batch: 1 }
+env:
+  conda_env_name: cw-video
+  python_version: "3.10"
+  worker_entry: "worker.py"
+  lock_files: ["env.lock/requirements.txt"]
+  adapter_version: "0.1.0"
+resources:
+  vram_estimate_mb: 7200
+  offload_supported: true
+  load_timeout_s: 900
+  infer_timeout_s: 600
+defaults:
+  params: { user_prompt: "请按时间顺序描述这段视频的主体动作过程、场景变化与镜头运动。" }
+  decode: { max_new_tokens: 512, temperature: 0.7, top_p: 0.9, do_sample: true }
+  system_prompt: "你是一位专业的视频描述助手，用中文输出可直接用于文生视频提示词的连贯描述。"
+  keep_alive_s: 600
+security:
+  working_dir: "data/models/minicpm-v-2-6-int4"
+  trust_required: true

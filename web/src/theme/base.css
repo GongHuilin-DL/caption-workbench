@@ -1,0 +1,75 @@
+:root {
+  --cw-bg: #101014;
+  --cw-surface: #18181c;
+  --cw-text: #e5e5ea;
+  --cw-text-muted: #8e8e93;
+  --cw-primary: #63e2b7;
+  --cw-border: #2c2c32;
+  --cw-danger: #e88080;
+  --cw-warning: #f2c97d;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--cw-bg);
+  color: var(--cw-text);
+  font-family: system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+.brand {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px;
+  color: var(--cw-text);
+}
+
+.header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.muted {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.health {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.help {
+  font-size: 12px;
+  color: var(--cw-text-muted);
+  width: 100%;
+}
+
+.result-text {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: 6px;
+  padding: 10px;
+  white-space: pre-wrap;
+  font-size: 13px;
+}
+
+.mono {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+}

@@ -1,0 +1,34 @@
+id: wd14-vit-tagger-v3
+display_name: "WD14 Tagger (wd-vit-tagger-v3)"
+version: "1.0.0"
+category: image_tagger
+canonical_name: "SmilingWolf/wd-vit-tagger-v3"
+hf_repo: "SmilingWolf/wd-vit-tagger-v3"
+license: apache-2.0
+tasks: [single_image, batch_image]
+input_mode: [single_image]
+video: {supported: false, max_frames: 8, fps: 1.0, max_pixels: 401408, max_new_tokens: 512, strategies: [fixed_fps, keyframes, scene_change, scene_content, scene_transnet]}
+max_batch: 8
+backends:
+  preferred: onnx
+  fallback: []
+  params_matrix:
+    onnx: { supported_params: [threshold_general, threshold_character, apply_sigmoid, exclude_tags], batch: 8 }
+env:
+  conda_env_name: vision_models
+  python_version: "3.10"
+  worker_entry: "worker.py"
+  lock_files: ["env.lock/requirements.txt"]
+  adapter_version: "1.0.0"
+resources:
+  vram_estimate_mb: 900
+  offload_supported: false
+  load_timeout_s: 120
+  infer_timeout_s: 60
+defaults:
+  params: { threshold_general: 0.35, threshold_character: 0.85, apply_sigmoid: false, exclude_tags: [] }
+  decode: {}
+  keep_alive_s: 600
+security:
+  working_dir: "data/models/wd14-vit-tagger-v3"
+  trust_required: false

@@ -1,0 +1,8 @@
+# 历史基线（v1 时代的 5 环境方案）；2 环境推荐配置见 docs/env-matrix.md
+# torch==2.5.1 / torchvision==0.20.1 由 create_env.ps1 以 cu121 索引安装
+transformers==4.49.0
+accelerate==1.0.1
+qwen-vl-utils==0.0.8
+pillow==10.4.0
+huggingface_hub==0.26.2
+pyyaml==6.0.2
